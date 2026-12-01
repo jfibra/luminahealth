@@ -3,10 +3,11 @@
 :root {
   --lumina-bg: #ffffff;
   --lumina-sky: #28a7fb;
-  --lumina-navy: #1d2939;
+  --lumina-ink: #252525;
+  --lumina-muted: #898989;
   --lumina-soft: #f5f7fa;
-  --font-display: "Outfit", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  --font-sans: "Open Sans", sans-serif;
 }
 
 html {
@@ -15,11 +16,15 @@ html {
 
 body {
   background-color: var(--lumina-bg);
-  color: var(--lumina-navy);
+  color: var(--lumina-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3,
+h4,
 .font-clinic {
   font-family: var(--font-display);
 }
