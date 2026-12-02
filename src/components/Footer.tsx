@@ -1,50 +1,46 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Heart, ShieldCheck, Stethoscope, Award } from "lucide-react";
+
+const STATS = [
+  { icon: Heart, value: "48,000+", label: "PATIENTS CARED FOR" },
+  { icon: ShieldCheck, value: "6", label: "CLINICAL DEPARTMENTS" },
+  { icon: Stethoscope, value: "32", label: "BOARD-CERTIFIED DOCTORS" },
+  { icon: Award, value: "18", label: "MEDICAL ACCREDITATIONS" },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-[#0B3B49] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14B8A6] text-[#0B3B49]">
-                <Plus className="h-4 w-4 stroke-[3]" />
-              </span>
-              <span className="font-clinic text-xl font-bold text-white">
-                Lumina Health Clinic
-              </span>
+    <footer>
+      {/* Signature Seven Medical Sky-Blue Metrics Bar */}
+      <div className="bg-[#28A7FB] py-12 text-white">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 text-center sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {STATS.map((s) => (
+            <div key={s.label} className="flex flex-col items-center">
+              <s.icon className="h-7 w-7 text-white/90" />
+              <div className="mt-3 font-clinic text-3xl font-bold">{s.value}</div>
+              <div className="mt-1 text-[11px] font-bold uppercase tracking-widest text-white/85">
+                {s.label}
+              </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              Preventive cardiology, internal medicine, and integrated
-              diagnostics in Boston&apos;s Back Bay.
-            </p>
-            <p className="mt-4 text-xs text-slate-400">
-              Portfolio demo website — fictional clinic and physicians.
-            </p>
-          </div>
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#5EEAD4]">
-              Patient Care
-            </h4>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li><Link href="/services" className="hover:text-white">Specialties</Link></li>
-              <li><Link href="/doctors" className="hover:text-white">Find a Doctor</Link></li>
-              <li><Link href="/appointments" className="hover:text-white">Book Visit</Link></li>
-              <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#5EEAD4]">
-              Clinic Hours
-            </h4>
-            <p className="mt-4 text-sm">Mon – Sat: 7:30 AM – 7:00 PM</p>
-            <p className="mt-1.5 text-sm">290 Boylston St, Boston, MA</p>
-            <p className="mt-1 text-xs text-[#5EEAD4]">+1 (617) 555-0190</p>
-          </div>
+          ))}
         </div>
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs text-slate-400">
-          © 2026 Lumina Health Clinic (Demo Portfolio). All rights reserved.
+      </div>
+
+      {/* Bottom Clinical Bar */}
+      <div className="bg-[#1D96E8] text-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-5 text-xs sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 font-clinic font-bold uppercase tracking-wider">
+            <Heart className="h-4 w-4 fill-white text-white" />
+            <span>LUMINA MEDICAL</span>
+            <span className="font-normal text-white/80">— 290 Boylston St, Boston, MA</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-5 text-white/90">
+            <Link href="/services" className="hover:text-white">Departments</Link>
+            <Link href="/doctors" className="hover:text-white">Doctors</Link>
+            <Link href="/appointments" className="hover:text-white">Appointments</Link>
+            <Link href="/contact" className="hover:text-white">Contact</Link>
+            <span className="text-white/75">© 2026 Lumina Health Clinic (Demo)</span>
+          </div>
         </div>
       </div>
     </footer>
